@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تولدت مبارک سارینا امانی</title>
+  <style>
+    /* ------------------ Reset & Base ------------------ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: ui-rounded, "Vazirmatn", "IRANSans", "Tahoma", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 50% 20%, #ffeaf5 0%, #ffdff1 25%, #ffd3ec 50%, #ffeaf6 70%, #fff 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    :root{
+      --pink:#ff6ea5;
+      --light-pink:#ffd3e8;
+      --cream:#fff6fb;
+      --cake:#fff5f9;
+      --shadow: rgba(0,0,0,.08);
+      --gold:#f7b500;
+      --wick:#4b3b3b;
+      --success:#22c55e;
+    }
+
+    .scene {
+      position: relative;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 40px 16px 120px;
+    }
+
+    /* ------------------ Title ------------------ */
+    .title-wrap{
+      position: fixed; top: 16px; left: 0; right: 0; display: grid; place-items: center; pointer-events: none;
+    }
+    .title{
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid #fff;
+      box-shadow: 0 10px 30px var(--shadow);
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: clamp(16px, 2.2vw, 22px);
+      color: #7a2c53;
+      letter-spacing: .2px;
+      text-shadow: 0 1px 0 #fff;
+    }
+
+    /* ------------------ Cake ------------------ */
+    .cake-wrap{
+      position: relative;
+      width: min(800px, 92vw);
+      aspect-ratio: 16/10;
+      display: grid; place-items: end center;
+      filter: drop-shadow(0 20px 60px rgba(255, 105, 180, .25));
+    }
+
+    .cake{
+      position: relative;
+      width: 100%; height: 60%;
+    }
+
+    /* Cake body */
+    .cake .tier{
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 76%; height: 54%; bottom: 10%;
+      background: linear-gradient(#fff, var(--cake));
+      border-radius: 24px 24px 40px 40px / 20px 20px 44px 44px;
+      box-shadow: inset 0 -8px 20px rgba(240, 120, 170, .15), 0 8px 24px var(--shadow);
+      border: 1px solid #fff;
+    }
+    .cake .top-ellipse{
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 80%; height: 18%; bottom: calc(10% + 48%);
+      background: radial-gradient(ellipse at 50% 40%, #fff 0 35%, #ffe3ef 55%, #ffd5e7 70%, #ffc7df 100%);
+      border-radius: 50% / 55%;
+      box-shadow: inset 0 6px 14px rgba(0,0,0,.06);
+      border: 1px solid #fff;
+    }
+    .cake .icing{
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 84%; height: 22%; bottom: calc(10% + 40%);
+      background: linear-gradient(180deg, #ffe8f3 0%, #ffd1e8 45%, #ffc3e1 100%);
+      border-radius: 20px / 28px;
+      box-shadow: 0 8px 18px rgba(255,105,180,.18);
+      border: 1px solid #ffe4f2;
+    }
+    /* Drips */
+    .icing::after{
+      content:""; position:absolute; inset:0; background:
+        radial-gradient(12px 22px at 10% 70%, #ffc3e1 40%, transparent 41%),
+        radial-gradient(12px 20px at 30% 95%, #ffc3e1 40%, transparent 41%),
+        radial-gradient(10px 18px at 55% 88%, #ffc3e1 40%, transparent 41%),
+        radial-gradient(14px 26px at 75% 86%, #ffc3e1 40%, transparent 41%),
+        radial-gradient(11px 19px at 90% 92%, #ffc3e1 40%, transparent 41%);
+      mix-blend-mode: multiply; filter: blur(.2px);
+    }
+
+    /* Plate */
+    .plate{
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 88%; height: 10%; bottom: 6%;
+      background: radial-gradient(ellipse at 50% 10%, #fff 0 30%, #ffeaf6 70%, #ffdff2 100%);
+      border-radius: 50%;
+      box-shadow: 0 18px 50px rgba(255,105,180,.25), inset 0 2px 8px rgba(0,0,0,.06);
+      border: 1px solid #fff;
+    }
+
+    /* ------------------ Candles ------------------ */
+    .candles{
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 74%; bottom: calc(10% + 48%); height: 0; pointer-events: none;
+    }
+
+    .candle{
+      position: absolute; bottom: -8px; width: 14px; height: 90px;
+      transform-origin: bottom center;
+      animation: sway 4s ease-in-out infinite;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,.08));
+    }
+    @keyframes sway {
+      0%,100%{ transform: rotate(-1.2deg); }
+      50%{ transform: rotate(1.2deg); }
+    }
+    .candle-body{
+      position: absolute; bottom: 12px; left: 0; right: 0; height: 72px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(135deg, #ff9ac3 0 10px, #ffd2e7 10px 20px);
+      border: 1px solid #fff;
+    }
+    .wick{
+      position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%);
+      width: 2px; height: 10px; background: var(--wick);
+      border-radius: 2px;
+    }
+
+    /* Flame (SVG) */
+    .flame{
+      position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%);
+      width: 24px; height: 36px; pointer-events: none;
+      transform-origin: 50% 100%;
+      animation: flicker .18s infinite alternate ease-in-out, tilt 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(255,170,0,.55)) drop-shadow(0 0 24px rgba(255,120,0,.2));
+    }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(0.96) }
+      to   { transform: translateX(-50%) scale(1.06) }
+    }
+    @keyframes tilt {
+      0%,100%{ transform-origin: 50% 100%; }
+      50%{ transform-origin: 45% 100%; }
+    }
+
+    /* Smoke after extinguish */
+    .smoke{
+      position: absolute; bottom: 94px; left: 50%; transform: translateX(-50%);
+      width: 10px; height: 10px; opacity: 0; pointer-events: none;
+    }
+    .smoke .puff{
+      position: absolute; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(200,200,200,.7), rgba(200,200,200,0));
+      animation: puff 1.6s ease-out forwards; filter: blur(.5px);
+    }
+    @keyframes puff {
+      0%{ transform: translate(0,0) scale(.6); opacity:.8; }
+      100%{ transform: translate(-6px,-44px) scale(2.2); opacity:0; }
+    }
+
+    /* Extinguish state */
+    .extinguished .flame{ opacity: 0; animation: none; }
+    .extinguished .smoke{ opacity: 1; }
+
+    /* ------------------ Mic & hint ------------------ */
+    .hud{
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 12px; z-index: 50;
+      background: rgba(255,255,255,.8);
+      border: 1px solid #fff; border-radius: 999px; padding: 8px 14px;
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+    .btn{
+      appearance: none; border: none; outline: none; cursor: pointer;
+      background: linear-gradient(180deg, #fff, #ffe7f1);
+      color: #7a2c53; border: 1px solid #fff; border-radius: 999px;
+      padding: 8px 14px; font-weight: 600;
+      box-shadow: 0 6px 16px var(--shadow);
+    }
+    .meter{
+      width: 18px; height: 18px; border-radius: 50%; border: 3px solid #ddd;
+      position: relative; overflow: hidden; background: #fff;
+    }
+    .meter .fill{ position: absolute; inset: 0; transform: scaleY(0); transform-origin: bottom; background: conic-gradient(from 0deg, #ffd3e8, #ff9ac3, #ff6ea5, #ffd3e8); transition: transform .08s linear; }
+    .hint{ font-size: 14px; color: #7a2c53 }
+    .ok{ color: var(--success); font-weight: 700 }
+
+    /* ------------------ Postcard ------------------ */
+    .postcard-wrap{
+      position: fixed; left: 50%; transform: translate(-50%, 110%); bottom: 0; z-index: 60;
+      width: min(680px, 92vw); height: min(420px, 60vh);
+      transition: transform 900ms cubic-bezier(.16,1,.3,1), opacity 600ms ease-out;
+      opacity: 0; pointer-events: none;
+      perspective: 1600px;
+    }
+    .show-card .postcard-wrap{ transform: translate(-50%, 0%); opacity: 1; pointer-events: auto; }
+
+    .postcard{
+      position: relative; width: 100%; height: 100%; border-radius: 24px; background: #fff;
+      box-shadow: 0 30px 80px rgba(0,0,0,.18);
+      overflow: visible; border: 1px solid #fff;
+    }
+
+    /* Front cover */
+    .cover{
+      position: absolute; inset: 0; background: linear-gradient(135deg, #ffeaf6, #ffd5ea 55%, #ffc2df);
+      display: grid; place-items: center; border-radius: 24px; cursor: pointer;
+      transform-origin: right center; transform-style: preserve-3d;
+      transition: transform 900ms cubic-bezier(.16,1,.3,1), box-shadow 900ms;
+      box-shadow: inset -10px 0 40px rgba(255, 120, 160, .15);
+      border-right: 1px solid #fff;
+    }
+    .cover h2{ font-size: clamp(22px, 4vw, 34px); color: #7a2c53; text-shadow: 0 1px 0 #fff; }
+
+    .postcard.open .cover{ transform: rotateY(-178deg); box-shadow: inset -20px 0 50px rgba(0,0,0,.12); }
+
+    /* Inside */
+    .inner{
+      position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 24px; overflow: hidden;
+      background: #fff;
+    }
+    .inner .left, .inner .right{
+      padding: clamp(16px, 2.6vw, 28px);
+    }
+    .inner .left{
+      background: linear-gradient(180deg, #fff, #fff7fb);
+      display: grid; place-items: center; text-align: center; border-left: 1px dashed #ffd0e6;
+      font-size: clamp(14px, 2.4vw, 18px); line-height: 1.9; color: #6c2245;
+    }
+    .inner .right{
+      display: grid; place-items: center; text-align: center; background: radial-gradient(800px 500px at 100% 0%, #fff, #fff6fb);
+      color: #7a2c53; font-size: clamp(16px, 2.6vw, 22px); line-height: 1.8; font-weight: 700;
+    }
+
+    .ribbon{
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(90deg, #ff78b8, #ff9ac3, #ff78b8); color: #fff;
+      padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      box-shadow: 0 12px 26px rgba(255, 120, 180, .35);
+      border: 1px solid rgba(255,255,255,.7);
+    }
+
+    /* Confetti when card opens */
+    .confetti{ position: absolute; inset: -40px; pointer-events: none; overflow: visible; }
+    .piece{ position: absolute; width: 8px; height: 14px; background: #ff78b8; top: 0; left: 50%; opacity: 0; border-radius: 2px; transform: translateX(-50%) translateY(-20px) rotate(0deg); }
+    .postcard.open .piece{ animation: drop 1400ms ease-out forwards; }
+    .piece:nth-child(3n){ background: #ff9ac3 }
+    .piece:nth-child(4n){ background: #ffd3e8 }
+    .piece:nth-child(5n){ background: #f7b500 }
+    @keyframes drop{
+      0%{ opacity: 0; transform: translateY(-20px) rotate(0deg); }
+      15%{ opacity: 1; }
+      100%{ transform: translateY(100%) rotate(540deg); opacity: 1; }
+    }
+
+    /* Accessibility small helper */
+    .sr{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="title-wrap">
+    <div class="title">روی شمع‌ها فوت کن تا غافلگیری معلوم شود ✨</div>
+  </div>
+
+  <main class="scene">
+    <section class="cake-wrap" aria-label="کیک تولد">
+      <div class="cake" id="cake">
+        <div class="top-ellipse"></div>
+        <div class="icing"></div>
+        <div class="tier"></div>
+        <div class="candles" id="candles" aria-hidden="false"></div>
+        <div class="plate"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HUD -->
+  <div class="hud" id="hud">
+    <div class="meter" title="قدرت صدا">
+      <div class="fill" id="meterFill"></div>
+    </div>
+    <button class="btn" id="startMicBtn">فعالسازی میکروفون</button>
+    <span class="hint" id="hint">اگر اجازه بدی، با فوت کردن شمع‌ها خاموش می‌شن</span>
+    <button class="btn" id="fallbackBlow" style="display:none">خاموش کردن با کلیک</button>
+  </div>
+
+  <!-- Postcard -->
+  <div class="postcard-wrap" id="postcardWrap" aria-live="polite">
+    <div class="postcard" id="postcard">
+      <div class="ribbon">تولدت مبارک</div>
+      <div class="cover" id="cover" role="button" aria-label="باز کردن کارت">
+        <h2>سارینا امانی</h2>
+      </div>
+      <div class="inner">
+        <div class="left">
+          <p>یک جهان قاصدک ناز به راهت باشد<br>
+          بوی گل، نذر قشنگی نگاهت باشد<br>
+          و خداوند شب و روز و تمام لحظات<br>
+          با همه قدرت خود پشت و پناهت باشد<br>
+          تولدت مبارک</p>
+        </div>
+        <div class="right">
+          <p>تولدت مبارک ✨<br> امیدوارم بهترین‌ها برات رقم بخوره و آرزو‌هات خاطره بشن</p>
+        </div>
+      </div>
+      <div class="confetti" id="confetti"></div>
+    </div>
+  </div>
+
+  <span class="sr" aria-hidden="true">برای خاموش کردن شمع‌ها اجازه دسترسی به میکروفون بده و فوت کن.</span>
+
+  <!-- SVG defs for flame gradient reused -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <radialGradient id="flameGrad" cx="50%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#fff6b3"/>
+        <stop offset="45%" stop-color="#ffd36a"/>
+        <stop offset="80%" stop-color="#ff9800"/>
+        <stop offset="100%" stop-color="#ff6a00"/>
+      </radialGradient>
+      <filter id="flameBlur" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.6"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <script>
+    // ========== Build 19 Candles on an ellipse ==========
+    const candlesEl = document.getElementById('candles');
+    const candleCount = 19;
+
+    function makeCandle(i, xPercent){
+      const c = document.createElement('div');
+      c.className = 'candle';
+      c.style.left = `calc(${xPercent}% - 7px)`; // center by width/2
+      c.style.zIndex = 5 + Math.round(Math.random()*2);
+
+      const body = document.createElement('div');
+      body.className = 'candle-body';
+      const wick = document.createElement('div');
+      wick.className = 'wick';
+
+      // Flame SVG
+      const flame = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      flame.setAttribute('class','flame');
+      flame.setAttribute('viewBox','0 0 24 36');
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d','M12 2 C14 7, 18 10, 18 15 C18 20, 15 24, 12 26 C9 24, 6 20, 6 15 C6 10, 10 7, 12 2 Z');
+      path.setAttribute('fill','url(#flameGrad)');
+      path.setAttribute('filter','url(#flameBlur)');
+      flame.appendChild(path);
+
+      // Smoke holder
+      const smoke = document.createElement('div');
+      smoke.className = 'smoke';
+
+      c.appendChild(body); c.appendChild(wick); c.appendChild(flame); c.appendChild(smoke);
+      return c;
+    }
+
+    // distribute along ellipse (~top of cake)
+    for(let i=0;i<candleCount;i++){
+      const t = i/(candleCount-1);
+      const x = 6 + t*88; // margin on sides
+      const candle = makeCandle(i, x);
+      // subtle random sway offset
+      candle.style.animationDelay = (Math.random()*2).toFixed(2)+'s';
+      candle.querySelector('.flame').style.animationDelay = (Math.random()*0.2).toFixed(2)+'s';
+      candlesEl.appendChild(candle);
+    }
+
+    // ========== Mic / Blow detection ==========
+    const startBtn = document.getElementById('startMicBtn');
+    const meterFill = document.getElementById('meterFill');
+    const hint = document.getElementById('hint');
+    const fallbackBtn = document.getElementById('fallbackBlow');
+    const cake = document.getElementById('cake');
+    const postcardWrap = document.getElementById('postcardWrap');
+
+    let audioCtx, analyser, data, micStream;
+    let blown = false;
+
+    async function initMic(){
+      try{
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        const src = audioCtx.createMediaStreamSource(micStream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 1024; // fine enough
+        analyser.smoothingTimeConstant = 0.7; // smoother meter
+        src.connect(analyser);
+        data = new Uint8Array(analyser.fftSize);
+        startBtn.textContent = 'میکروفون فعال شد';
+        startBtn.disabled = true;
+        hint.innerHTML = 'یک فوت کوتاه کافی است \u2728';
+        loop();
+      }catch(e){
+        hint.textContent = 'دسترسی به میکروفون انجام نشد — از دکمه زیر استفاده کن';
+        fallbackBtn.style.display = 'inline-block';
+      }
+    }
+
+    function volumeLevel(){
+      analyser.getByteTimeDomainData(data);
+      // Compute RMS quickly
+      let sum = 0;
+      for(let i=0;i<data.length;i++){
+        const v = (data[i]-128)/128; sum += v*v;
+      }
+      const rms = Math.sqrt(sum/data.length); // 0..~1
+      return rms;
+    }
+
+    // Easy-to-blow parameters
+    const THRESHOLD = 0.10; // low threshold so it’s easy
+    const HOLD_MS = 250; // how long above threshold
+    let aboveFor = 0; let lastTs = performance.now();
+
+    function loop(){
+      if(blown) return; // stop once done
+      const now = performance.now();
+      const dt = now - lastTs; lastTs = now;
+      const vol = volumeLevel();
+      const level = Math.min(1, vol*3.2); // boost for user ease
+      meterFill.style.transform = `scaleY(${level})`;
+
+      if(vol > THRESHOLD){
+        aboveFor += dt;
+        hint.innerHTML = '<span class="ok">عالیه! ادامه بده‌…</span>';
+      } else {
+        aboveFor = Math.max(0, aboveFor - dt*0.8); // decay
+        hint.textContent = 'یک فوت کوتاه کافی است ✨';
+      }
+      if(aboveFor >= HOLD_MS){ extinguish(); }
+      requestAnimationFrame(loop);
+    }
+
+    function extinguish(){
+      if(blown) return; blown = true;
+      cake.classList.add('extinguished');
+      hint.textContent = 'شمع‌ها خاموش شدند';
+      // create smoke puffs per candle
+      document.querySelectorAll('.candle').forEach((c, idx)=>{
+        const s = c.querySelector('.smoke');
+        for(let i=0;i<3;i++){
+          const puff = document.createElement('div');
+          puff.className = 'puff';
+          puff.style.left = (Math.random()*6-3)+'px';
+          puff.style.animationDelay = (Math.random()*0.6 + idx*0.02)+'s';
+          s.appendChild(puff);
+        }
+      });
+      // reveal postcard after a beat
+      setTimeout(()=>{
+        document.body.classList.add('show-card');
+      }, 900);
+      // stop mic
+      if(micStream){ micStream.getTracks().forEach(t=>t.stop()); }
+    }
+
+    startBtn.addEventListener('click', initMic);
+    fallbackBtn.addEventListener('click', extinguish);
+
+    // Auto-ask mic on load (still keep the button for UX clarity)
+    window.addEventListener('load', () => {
+      // Only auto-start if on user gesture? Mobile Safari requires gesture; keep button.
+    });
+
+    // ========== Postcard open ==========
+    const postcard = document.getElementById('postcard');
+    const cover = document.getElementById('cover');
+    cover.addEventListener('click', ()=>{
+      postcard.classList.add('open');
+      sprinkleConfetti();
+    });
+
+    function sprinkleConfetti(){
+      const conf = document.getElementById('confetti');
+      conf.innerHTML = '';
+      const n = 80;
+      for(let i=0;i<n;i++){
+        const p = document.createElement('div');
+        p.className = 'piece';
+        p.style.left = (Math.random()*100)+'%';
+        p.style.animationDelay = (Math.random()*0.6)+'s';
+        p.style.height = (8+Math.random()*10)+'px';
+        p.style.width = (5+Math.random()*6)+'px';
+        conf.appendChild(p);
+      }
+    }
+
+    // Optional: keyboard accessibility
+    cover.tabIndex = 0;
+    cover.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); cover.click(); } });
+  </script>
+</body>
+</html>
